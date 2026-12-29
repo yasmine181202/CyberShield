@@ -1,0 +1,25 @@
+﻿# Java / Maven
+**/target/
+*.class
+*.log
+
+# IntelliJ
+**/.idea/
+*.iml
+
+# Frontend
+**/node_modules/
+**/dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.properties
+application-local.yml
+
+# OS
+Thumbs.db
+.DS_Store
