@@ -8,7 +8,7 @@ import feign.FeignException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.cybershield.incidentservice.publisher.IncidentEventPublisher;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -17,12 +17,15 @@ public class IncidentService {
 
     private final IncidentRepository repository;
     private final AssetClient assetClient;
-
+    private final IncidentEventPublisher eventPublisher;
     public IncidentService(
             IncidentRepository repository,
-            AssetClient assetClient) {
+            AssetClient assetClient,
+            IncidentEventPublisher eventPublisher) {
+
         this.repository = repository;
         this.assetClient = assetClient;
+        this.eventPublisher = eventPublisher;
     }
 
     public List<IncidentDTO> findAll() {
@@ -38,7 +41,7 @@ public class IncidentService {
 
     public IncidentDTO create(IncidentDTO dto) {
 
-        // Synchronous validation through Asset Service
+        // Synchronous communication with Asset Service
         validateAsset(dto.assetId());
 
         Incident incident = new Incident();
@@ -46,7 +49,13 @@ public class IncidentService {
         applyDTO(incident, dto);
         incident.setCreatedAt(LocalDateTime.now());
 
-        return toDTO(repository.save(incident));
+        IncidentDTO savedIncident =
+                toDTO(repository.save(incident));
+
+        // Asynchronous communication through RabbitMQ
+        eventPublisher.publishIncidentCreated(savedIncident);
+
+        return savedIncident;
     }
 
     public IncidentDTO update(Long id, IncidentDTO dto) {
