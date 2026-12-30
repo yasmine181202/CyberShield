@@ -1,0 +1,8 @@
+CREATE TABLE assets (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    ip_address VARCHAR(45) NOT NULL,
+    status VARCHAR(30) NOT NULL,
+    location VARCHAR(150)
+);
