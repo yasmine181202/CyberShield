@@ -1,50 +1,30 @@
-import { useState } from 'react';
-import keycloak from './auth/keycloak';
-import api from './api/axios';
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from 'react-router-dom';
 
-function App() {
-  const [result, setResult] = useState('');
+import Layout from './components/Layout';
+import Dashboard from './pages/Dashboard';
+import Assets from './pages/Assets';
+import Incidents from './pages/Incidents';
+import Notifications from './pages/Notifications';
 
-  const testApi = async () => {
-    try {
-      const response = await api.get(
-          '/asset-service/api/assets'
-      );
+import './App.css';
 
-      setResult(
-          JSON.stringify(response.data, null, 2)
-      );
-    } catch (error) {
-      console.error(error);
-      setResult('API request failed');
-    }
-  };
-
-  return (
-      <div style={{ padding: '40px' }}>
-        <h1>CyberShield</h1>
-
-        <h2>Authentication successful</h2>
-
-        <p>
-          Welcome, {keycloak.tokenParsed?.preferred_username}
-        </p>
-
-        <button onClick={testApi}>
-          Test secured API
-        </button>
-
-        <button
-            onClick={() => keycloak.logout({
-              redirectUri: window.location.origin
-            })}
-        >
-          Logout
-        </button>
-
-        <pre>{result}</pre>
-      </div>
-  );
+export default function App() {
+    return (
+        <BrowserRouter>
+            <Routes>
+                <Route element={<Layout />}>
+                    <Route index element={<Dashboard />} />
+                    <Route path="assets" element={<Assets />} />
+                    <Route path="incidents" element={<Incidents />} />
+                    <Route path="notifications" element={<Notifications />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+            </Routes>
+        </BrowserRouter>
+    );
 }
-
-export default App;
