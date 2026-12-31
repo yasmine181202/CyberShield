@@ -4,6 +4,9 @@ import com.cybershield.incidentservice.dto.IncidentDTO;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
 
+/**
+ * Publishes incident creation events to RabbitMQ for asynchronous notification processing.
+ */
 @Component
 public class IncidentEventPublisher {
 

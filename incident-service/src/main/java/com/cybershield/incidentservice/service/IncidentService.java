@@ -12,6 +12,9 @@ import com.cybershield.incidentservice.publisher.IncidentEventPublisher;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Implements incident management, synchronous asset validation and asynchronous event publication.
+ */
 @Service
 public class IncidentService {
 

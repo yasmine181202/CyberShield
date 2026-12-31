@@ -3,6 +3,9 @@ package com.cybershield.assetservice.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Transfers asset information between the presentation and business layers and defines input validation constraints.
+ */
 public record AssetDTO(
 
         Long id,

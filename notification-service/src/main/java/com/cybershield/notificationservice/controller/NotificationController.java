@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Exposes REST endpoints for retrieving notifications, counting unread alerts, marking alerts as read and deleting them.
+ */
 @RestController
 @RequestMapping("/api/notifications")
 public class NotificationController {

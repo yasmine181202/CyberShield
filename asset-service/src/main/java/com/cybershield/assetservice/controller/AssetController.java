@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Exposes REST endpoints for creating, retrieving, updating and deleting IT assets.
+ */
 @RestController
 @RequestMapping("/api/assets")
 public class AssetController {

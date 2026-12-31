@@ -9,6 +9,9 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+/**
+ * Implements asset management business logic and conversion between entities and DTOs.
+ */
 @Service
 public class AssetService {
 

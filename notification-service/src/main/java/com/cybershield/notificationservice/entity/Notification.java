@@ -3,6 +3,9 @@ package com.cybershield.notificationservice.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+/**
+ * JPA entity representing a persistent security notification generated from an incident event.
+ */
 @Entity
 @Table(name = "notifications")
 public class Notification {

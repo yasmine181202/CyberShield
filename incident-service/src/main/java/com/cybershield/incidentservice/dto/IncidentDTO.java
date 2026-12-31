@@ -3,6 +3,9 @@ package com.cybershield.incidentservice.dto;
 import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
+/**
+ * Transfers incident information between application layers and validates severity, status and asset references.
+ */
 public record IncidentDTO(
 
         Long id,

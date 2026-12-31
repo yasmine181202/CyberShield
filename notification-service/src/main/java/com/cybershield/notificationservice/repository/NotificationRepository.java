@@ -5,6 +5,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
+/**
+ * Provides notification persistence, chronological retrieval and unread notification queries.
+ */
 public interface NotificationRepository
         extends JpaRepository<Notification, Long> {
 

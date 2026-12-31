@@ -13,6 +13,9 @@ import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * Configures JWT authentication using Keycloak, CORS policies and access control at the API Gateway.
+ */
 @Configuration
 @EnableWebFluxSecurity
 public class SecurityConfig {

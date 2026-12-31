@@ -6,6 +6,9 @@ import com.cybershield.notificationservice.service.NotificationService;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
+/**
+ * Consumes incident creation events from RabbitMQ and creates persistent security notifications.
+ */
 @Component
 public class IncidentEventListener {
 

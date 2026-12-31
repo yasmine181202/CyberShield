@@ -2,6 +2,9 @@ package com.cybershield.assetservice.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * JPA entity representing an IT asset registered in the infrastructure inventory.
+ */
 @Entity
 @Table(name = "assets")
 public class Asset {

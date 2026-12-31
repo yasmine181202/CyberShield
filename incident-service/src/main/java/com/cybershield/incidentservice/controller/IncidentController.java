@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Exposes REST endpoints for reporting, retrieving, updating and deleting security incidents.
+ */
 @RestController
 @RequestMapping("/api/incidents")
 public class IncidentController {

@@ -3,6 +3,9 @@ package com.cybershield.incidentservice.entity;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+/**
+ * JPA entity representing a security incident associated with an IT asset through its identifier.
+ */
 @Entity
 @Table(name = "incidents")
 public class Incident {

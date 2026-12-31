@@ -11,6 +11,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * Implements notification creation, retrieval, read status management and deletion.
+ */
 @Service
 public class NotificationService {
 
